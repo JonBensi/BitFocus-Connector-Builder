@@ -1,0 +1,9 @@
+{
+  "name": "BitFocus-Connector-Builder",
+  "version": "0.0.0",
+  "description": "Dockerized builder for generating compatible modules for BitFocus Companion",
+  "main": "main.js",
+  "author": "Jonathan Bensing",
+  "license": "",
+  "packageManager": "yarn@4.18.1"
+}
