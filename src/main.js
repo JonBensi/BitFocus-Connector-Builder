@@ -1,13 +1,3 @@
-// let http = require('http');
-// http.createServer(function (req, res) {
-//   res.writeHead(200, {'Content-Type': 'text/html'});
-//   res.end('Hello World!');
-// }).listen(8080);
-console.log("Hello World");
-
-// import { execSync } from 'node:child_process';
-
-
 const packageFolder = 'packages-src';
 const builtPackageFolder = 'packages';
 const fs = require('fs');
@@ -17,40 +7,18 @@ let pkgDirs = [];
 
 files = fs.readdirSync(packageFolder, options = {"withFileTypes":true});
 files.forEach(file => {
-  // will also include directory names
-  // console.log(file);
-  // console.log(typeof file)
   if (file.isDirectory()) {
     // console.log("Is a Dir: ", file.name);
     pkgDirs.push(file.name);
   };
 });
 
-
-// Find all dirs Async
-// fs.readdir(packageFolder, options = {"withFileTypes":true}, (err, files) => {
-//   files.forEach(file => {
-//     // will also include directory names
-//     // console.log(file);
-//     // console.log(typeof file)
-//     if (file.isDirectory()) {
-//       console.log("Is a Dir: ", file.name);
-//       pkgDirs.push(file.name);
-//     };
-//   });
-// });
-
 console.log(pkgDirs.length);
-console.log("TEST");
 
-// console.log(`cd ${packageFolder}`);
-//
-// output = child_process.execSync(`cd ${packageFolder}`);
+if (pkgDirs.length === 0) {
+  console.warn("No directories found!")
+};
 
-// output = child_process.execSync("ls -lah");
-// console.debug(output.toString());
-// output = child_process.execSync("pwd");
-// console.log(output.toString());
 
 pkgDirs.forEach( dir => {
     try {
